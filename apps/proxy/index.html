@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <title>Proxy | Seraph</title>
+    <link rel="shortcut icon" href="/DNS---DefNotSeraph/images/ico.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/DNS---DefNotSeraph/storage/css/themes.css" />
+    <link rel="stylesheet" href="/DNS---DefNotSeraph/storage/css/apps.css" />
+    <link rel="stylesheet" href="index.css" />
+    <script src="/DNS---DefNotSeraph/storage/js/theme.js" defer></script>
+    <script src="/DNS---DefNotSeraph/storage/js/cloak.js" defer></script>
+    <script src="/DNS---DefNotSeraph/storage/js/cookie.js" defer></script>
+    <script src="/DNS---DefNotSeraph/storage/js/apps.js" defer></script>
+    <script src="register-sw.js" defer></script>
+    <script src="search.js" defer></script>
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <h1>proxy</h1>
+    <div class="linkp">
+        <a href="/DNS---DefNotSeraph/index.html">homepage</a> •
+        <a href="/DNS---DefNotSeraph/apps/index.html">apps</a> •
+        <a href="https://github.com/a456pur/seraph" target="_blank">github</a> •
+        <a href="https://discord.gg/ZyZDmx3zuQ" target="_blank">discord</a> •
+        <a id="openBlankLink">open blank</a>
+    </div>
+
+    <div class="proxy-ui">
+        <form id="proxy-form" class="flex-center">
+            <input id="proxy-address" type="text" placeholder="Enter URL or search..." autocomplete="off" spellcheck="false" />
+            <button type="submit" id="proxy-go" class="proxy-btn">Go</button>
+        </form>
+
+        <div class="proxy-controls flex-center">
+            <button id="proxy-back" class="proxy-btn" title="Back" disabled>←</button>
+            <button id="proxy-forward" class="proxy-btn" title="Forward" disabled>→</button>
+            <button id="proxy-reload" class="proxy-btn" title="Reload">↻</button>
+            <button id="proxy-reset" class="proxy-btn danger" title="Reset proxy (clear SW & caches)">Reset</button>
+        </div>
+
+        <div class="proxy-status" id="proxy-status"></div>
+
+        <div id="proxy-error" class="proxy-error hidden">
+            <p id="proxy-error-msg"></p>
+            <pre id="proxy-error-code"></pre>
+        </div>
+
+        <div id="proxy-loading" class="proxy-loading hidden">Connecting to proxy...</div>
+    </div>
+
+    <p style="margin-top: 20px; font-size: 12px; opacity: 0.6;">
+        // powered by scramjet • wisp backend required • <a href="https://github.com/MercuryWorkshop/scramjet" target="_blank">scramjet</a> • <a href="https://github.com/MercuryWorkshop/wisp-js" target="_blank">wisp</a> \\
+    </p>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/DNS---DefNotSeraph/offline-worker.js').then(function(registration) {
+                    console.log('service worker initialised! scope:', registration.scope);
+                    navigator.serviceWorker.addEventListener('message', function(event) {
+                        if (event.data === 'cached') {
+                            document.getElementById('cache-status')?.style.display = 'block';
+                        }
+                    });
+                }, function(error) {
+                    console.log('ack, error with serviceworker! ', error);
+                });
+            });
+        }
+    </script>
+</body>
+</html>

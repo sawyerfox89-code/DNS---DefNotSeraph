@@ -1,0 +1,24 @@
+{
+  "name": "seraph-wisp-backend",
+  "version": "1.0.0",
+  "description": "Wisp WebSocket backend for Seraph's Scramjet proxy",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "wisp",
+    "proxy",
+    "websocket",
+    "scramjet"
+  ],
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@mercuryworkshop/wisp-js": "^0.4.1",
+    "ws": "^8.18.3"
+  }
+}
